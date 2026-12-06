@@ -1,0 +1,220 @@
+<div align="center">
+
+# HomeSpace Platform
+
+**Nền tảng thuê nhà thông minh: tìm, thuê, ký và thanh toán trực tuyến, có trợ lý AI và hợp đồng xác thực bằng blockchain.**
+
+[English](README.md) · **Tiếng Việt**
+
+![Status](https://img.shields.io/badge/status-staging-f59e0b?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/architecture-microservices-2563eb?style=for-the-badge)
+![Repos](https://img.shields.io/badge/repositories-13-16a34a?style=for-the-badge)
+
+![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white&style=flat-square)
+![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white&style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square)
+![React Native](https://img.shields.io/badge/React_Native-61DAFB?logo=react&logoColor=black&style=flat-square)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square)
+![Solidity](https://img.shields.io/badge/Solidity-363636?logo=solidity&logoColor=white&style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=flat-square)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white&style=flat-square)
+![Kafka](https://img.shields.io/badge/Kafka-231F20?logo=apachekafka&logoColor=white&style=flat-square)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white&style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=flat-square)
+
+</div>
+
+---
+
+## Giới thiệu
+
+HomeSpace kết nối người thuê và chủ nhà trên Web và Mobile, bao phủ toàn bộ hành trình thuê: tìm tin trên bản đồ, đặt lịch xem, yêu cầu thuê và đặt cọc, soạn và ký số hợp đồng, hóa đơn và thanh toán hằng tháng, chat và thông báo thời gian thực. Trợ lý AI giải đáp và gợi ý phòng, mỗi hợp đồng đã ký đều có bằng chứng chống sửa đổi trên blockchain.
+
+## Trạng thái
+
+Hệ thống đang **chạy trên staging** và được ổn định hóa trước khi ra mắt production.
+
+## Điểm nổi bật
+
+- **13 repository**, một nền tảng microservice đa ngôn ngữ (Java, TypeScript, Python, Solidity).
+- **Tìm kiếm** theo tỉnh/phường Việt Nam, bản đồ và tiện ích xung quanh.
+- **Quy trình thuê trọn vẹn** từ xem nhà, đặt cọc, hợp đồng thuê, phụ lục đến hóa đơn hằng tháng.
+- **Hợp đồng điện tử** ký số VNPT SmartCA và proof SHA-256 trên blockchain.
+- **Trợ lý AI** (RAG, tool calling), gợi ý giá và kiểm duyệt tin đăng tự động.
+- **Thời gian thực**: chat, gọi thoại/video, push, email và thông báo trong ứng dụng.
+- **Sẵn sàng vận hành**: cổng admin, KYC (VNPT eKYC), triển khai Dokploy, pipeline build image CI.
+
+## Kiến trúc
+
+Client chỉ gọi API Gateway. Gateway xác thực JWT Keycloak và chuyển danh tính tin cậy cho các service được tìm qua Eureka. Mỗi service sở hữu dữ liệu riêng; giao tiếp giữa service qua REST (đi qua gateway) và sự kiện Kafka.
+
+```mermaid
+flowchart TB
+    subgraph Clients
+        web["Web<br/>Next.js on Vercel"]
+        mobile["Mobile<br/>Expo / React Native"]
+        admin["Admin Portal<br/>React + Vite on Vercel"]
+    end
+    kc["Keycloak<br/>custom image"]
+    web & mobile & admin -- "OIDC login" --> kc
+    web & mobile & admin -- "HTTPS + JWT" --> gw["API Gateway :8080<br/>JWT - routing - rate limit - circuit breaker"]
+    kc -. "JWKS" .-> gw
+    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - payments"]
+    gw -- "lb://" --> ai["AI Service :8084<br/>RAG - tools - price - moderation"]
+    gw -- "lb://" --> chat["Chat :8082"]
+    gw -- "lb://" --> news["News :8083"]
+    gw -- "lb://" --> notif["Notification :8085"]
+    eureka["Discovery :8761"]
+    gw & core & ai & chat & news & notif -. "register" .-> eureka
+    ai -- "tools via gateway" --> gw
+    subgraph Data
+        pg[("PostgreSQL<br/>keycloak + core")]
+        pgv[("PostgreSQL + pgvector<br/>AI")]
+        mongo[("MongoDB<br/>chat - news - notification - AI chat")]
+        redis[("Redis")]
+        kafka{{"Kafka"}}
+    end
+    core --> pg & redis
+    kc --> pg
+    ai --> pgv & mongo
+    chat & news & notif --> mongo
+    gw --> redis
+    core & chat & news & kc --> kafka --> notif
+    s3[("AWS S3")]
+    core & chat & news --> s3
+    chain["Smart contracts<br/>Ethereum Sepolia"]
+    core -- "document proofs, ETH payment" --> chain
+    ml["Machine learning lab"] -. "price_model.pkl" .-> ai
+    classDef client fill:#dbeafe,stroke:#2563eb
+    classDef edge fill:#fef3c7,stroke:#d97706
+    class web,mobile,admin client
+    class gw,kc,eureka edge
+```
+
+### Hành trình chính
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Tenant
+    actor L as Landlord
+    participant GW as Gateway
+    participant C as Core API
+    participant N as Notification
+    participant BC as Smart contract
+    T->>GW: Request viewing / rental
+    GW->>C: Verified identity (X-User-*)
+    C-->>N: Kafka event (outbox)
+    N-->>L: In-app, push, email
+    L->>GW: Approve, deposit
+    C->>C: Draft contract (PDF via Gotenberg)
+    T->>C: Sign (VNPT SmartCA)
+    L->>C: Sign (VNPT SmartCA)
+    C->>BC: Register SHA-256 of signed PDF
+    BC-->>C: Transaction hash
+    C-->>T: Verified, monthly billing starts
+```
+
+## Danh sách repository
+
+| Repo | Vai trò | Công nghệ | Hoạt động |
+|---|---|---|---|
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | Web khách hàng | Next.js 16 · React 19 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-web-app?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-web-app?style=flat-square&label=) |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | Ứng dụng Android / iOS | Expo 54 · React Native | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-mobile-app?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-mobile-app?style=flat-square&label=) |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | Cổng quản trị | React 19 · Vite 8 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-admin-portal?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-admin-portal?style=flat-square&label=) |
+| [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | API Gateway: JWT, định tuyến, giới hạn tốc độ | Spring Cloud Gateway | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-gateway-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-gateway-server?style=flat-square&label=) |
+| [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Service registry | Eureka | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-discovery-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-discovery-server?style=flat-square&label=) |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Người dùng, tin đăng, thuê, hợp đồng, thanh toán | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-core-api?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-core-api?style=flat-square&label=) |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Trợ lý RAG, gợi ý giá, kiểm duyệt | FastAPI · pgvector | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-ai-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-ai-service?style=flat-square&label=) |
+| [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | Chat realtime và gọi | NestJS 12 · Socket.IO | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-chat-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-chat-service?style=flat-square&label=) |
+| [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | Tin tức và thông báo chung | NestJS 12 · S3 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-news-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-news-service?style=flat-square&label=) |
+| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | Thông báo trong app, push, email | NestJS 12 · Kafka · FCM | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-notification-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-notification-service?style=flat-square&label=) |
+| [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | Proof hợp đồng on-chain, thanh toán ETH | Solidity · Foundry | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-smart-contract-blockchain?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-smart-contract-blockchain?style=flat-square&label=) |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Docker Compose, Keycloak, hướng dẫn triển khai | Compose · Keycloak 26 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-infra?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-infra?style=flat-square&label=) |
+| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Lab mô hình giá và dữ liệu seed | scikit-learn · uv | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-machine-learning?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-machine-learning?style=flat-square&label=) |
+
+## Thống kê trực tiếp
+
+<!--STATS:START-->
+| Repo | Commit | Sao | Ngôn ngữ |
+|:-:|:-:|:-:|:-:|
+| **13** | **1,616** | **12** | **14** |
+
+| Repo | Ngôn ngữ chính | Commit | Push gần nhất |
+|---|---|--:|---|
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 445 | 2026-12-05 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 367 | 2026-12-05 |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 194 | 2026-12-06 |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 156 | 2026-12-05 |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 140 | 2026-12-04 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 94 | 2026-12-05 |
+| [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 68 | 2026-11-30 |
+| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 49 | 2026-11-30 |
+| [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 41 | 2026-11-30 |
+| [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | TypeScript | 21 | 2026-11-28 |
+| [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | Solidity | 19 | 2026-11-27 |
+| [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Dockerfile | 13 | 2026-11-24 |
+| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Jupyter Notebook | 9 | 2026-12-05 |
+
+```mermaid
+pie showData title Commit theo repo
+    "hs-web-app" : 445
+    "hs-core-api" : 367
+    "hs-infra" : 194
+    "hs-mobile-app" : 156
+    "hs-admin-portal" : 140
+    "hs-ai-service" : 94
+    "hs-gateway-server" : 68
+    "hs-notification-service" : 49
+    "hs-chat-service" : 41
+    "hs-news-service" : 21
+    "hs-smart-contract-blockchain" : 19
+    "hs-discovery-server" : 13
+    "hs-machine-learning" : 9
+```
+
+```mermaid
+pie title Mã nguồn theo ngôn ngữ
+    "TypeScript" : 43.0
+    "Java" : 34.9
+    "JavaScript" : 11.3
+    "Python" : 8.0
+    "Jupyter Notebook" : 2.2
+    "HTML" : 0.2
+    "Solidity" : 0.1
+    "CSS" : 0.1
+    "Other" : 0.1
+```
+
+<sub>Cập nhật tự động · 2026-12-06 07:20 UTC</sub>
+<!--STATS:END-->
+
+## Bắt đầu
+
+1. Chạy hạ tầng dùng chung bằng [`hs-infra`](https://github.com/homespace-platform/hs-infra) (`docker compose up -d --wait`).
+2. Chạy `hs-discovery-server`, sau đó `hs-gateway-server`, rồi `hs-core-api`.
+3. Chạy các service tùy chọn (`hs-ai-service`, chat, news, notification).
+4. Chạy một client: `hs-web-app`, `hs-admin-portal` hoặc `hs-mobile-app`.
+
+README mỗi repo liệt kê yêu cầu, biến môi trường và lệnh chạy. Triển khai production xem [`hs-infra/deploy/dokploy.md`](https://github.com/homespace-platform/hs-infra/blob/master/deploy/dokploy.md).
+
+## Vai trò
+
+Role hệ thống (`CUSTOMER`, `ADMIN`, …) quyết định quyền trên nền tảng. Vai trò nghiệp vụ (`LANDLORD`, `TENANT`, `LESSOR`, `LESSEE`) theo ngữ cảnh: một tài khoản có thể là chủ nhà ở tin này và người thuê ở tin khác.
+
+## Quy ước
+
+- Làm việc trên `master`; commit theo Conventional Commits.
+- Cấu hình bằng biến môi trường; không commit bí mật.
+- Mỗi repo có README song ngữ (tiếng Anh mặc định, tiếng Việt ở `README.vi.md`).
+
+---
+
+<div align="center">
+
+Phát hành theo [MIT License](../LICENSE).
+
+</div>

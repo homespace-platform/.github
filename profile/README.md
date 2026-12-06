@@ -2,167 +2,219 @@
 
 # HomeSpace Platform
 
-**An intelligent cross-platform housing rental and digital contract platform.**
+**An intelligent rental platform: search, rent, sign and pay online, with AI assistance and blockchain-verified contracts.**
 
-HomeSpace connects tenants and property providers through Web and Mobile
-applications while supporting AI-assisted property discovery, electronic
-rental contracts, and blockchain-based contract integrity verification.
+[Tiếng Việt](README.vi.md) · **English**
 
-![Project Status](https://img.shields.io/badge/status-pre--alpha-orange)
-![Architecture](https://img.shields.io/badge/architecture-microservices-blue)
-![Web](https://img.shields.io/badge/client-web-informational)
-![Mobile](https://img.shields.io/badge/client-cross--platform-informational)
+![Status](https://img.shields.io/badge/status-staging-f59e0b?style=for-the-badge)
+![Architecture](https://img.shields.io/badge/architecture-microservices-2563eb?style=for-the-badge)
+![Repos](https://img.shields.io/badge/repositories-13-16a34a?style=for-the-badge)
+
+![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white&style=flat-square)
+![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white&style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=flat-square)
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white&style=flat-square)
+![React Native](https://img.shields.io/badge/React_Native-61DAFB?logo=react&logoColor=black&style=flat-square)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white&style=flat-square)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white&style=flat-square)
+![Solidity](https://img.shields.io/badge/Solidity-363636?logo=solidity&logoColor=white&style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white&style=flat-square)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white&style=flat-square)
+![Kafka](https://img.shields.io/badge/Kafka-231F20?logo=apachekafka&logoColor=white&style=flat-square)
+![Keycloak](https://img.shields.io/badge/Keycloak-4D4D4D?logo=keycloak&logoColor=white&style=flat-square)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=flat-square)
 
 </div>
 
 ---
 
-## Project Status
+## About
 
-HomeSpace is currently in the **foundation and system design phase**.
+HomeSpace connects tenants and landlords across Web and Mobile. It covers the whole rental journey: discovering listings on a map, booking viewings, requesting and depositing, drafting and digitally signing contracts, monthly billing and payments, real-time chat and notifications. An AI assistant answers questions and recommends rooms, and every signed contract has a tamper-evident proof on the blockchain.
 
-The team is establishing:
+## Status
 
-- Product scope and business requirements
-- Domain boundaries and microservice responsibilities
-- Repository conventions
-- Development environments
-- Infrastructure configurations
-- Authentication and authorization models
-- API and event contracts
+The platform is **running on staging** and is being stabilised before the production launch.
 
-> The repositories may currently contain only initial scaffolding,
-> configuration files, documentation, or experimental implementations.
-> Features described in this organization represent the target architecture
-> and are not necessarily completed.
+## Highlights
 
-| Area | Current status |
-|---|---|
-| Product requirements | In progress |
-| System architecture | In progress |
-| Repository initialization | In progress |
-| Local infrastructure | Planned |
-| Backend implementation | Not started |
-| Web implementation | Not started |
-| Mobile implementation | Not started |
-| AI integration | Planned |
-| Blockchain integration | Planned |
-| Production deployment | Not available |
+- **13 repositories**, one polyglot microservice platform (Java, TypeScript, Python, Solidity).
+- **Search and discover** with Vietnamese province/ward filters, map and nearby places.
+- **End-to-end rental flow** from viewing to deposit, lease, amendments and monthly billing.
+- **E-contracts** with VNPT SmartCA digital signatures and on-chain SHA-256 proofs.
+- **AI assistant** (RAG, tool calling), price suggestion and automatic listing moderation.
+- **Real-time** chat, voice/video calls, push, email and in-app notifications.
+- **Operations ready**: admin portal, KYC (VNPT eKYC), Dokploy deployment, CI image pipelines.
+
+## Architecture
+
+Clients talk only to the API Gateway. The gateway verifies Keycloak JWTs and forwards a trusted identity to services discovered through Eureka. Services own their data; cross-service communication uses REST through the gateway and Kafka events.
+
+```mermaid
+flowchart TB
+    subgraph Clients
+        web["Web<br/>Next.js on Vercel"]
+        mobile["Mobile<br/>Expo / React Native"]
+        admin["Admin Portal<br/>React + Vite on Vercel"]
+    end
+    kc["Keycloak<br/>custom image"]
+    web & mobile & admin -- "OIDC login" --> kc
+    web & mobile & admin -- "HTTPS + JWT" --> gw["API Gateway :8080<br/>JWT - routing - rate limit - circuit breaker"]
+    kc -. "JWKS" .-> gw
+    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - payments"]
+    gw -- "lb://" --> ai["AI Service :8084<br/>RAG - tools - price - moderation"]
+    gw -- "lb://" --> chat["Chat :8082"]
+    gw -- "lb://" --> news["News :8083"]
+    gw -- "lb://" --> notif["Notification :8085"]
+    eureka["Discovery :8761"]
+    gw & core & ai & chat & news & notif -. "register" .-> eureka
+    ai -- "tools via gateway" --> gw
+    subgraph Data
+        pg[("PostgreSQL<br/>keycloak + core")]
+        pgv[("PostgreSQL + pgvector<br/>AI")]
+        mongo[("MongoDB<br/>chat - news - notification - AI chat")]
+        redis[("Redis")]
+        kafka{{"Kafka"}}
+    end
+    core --> pg & redis
+    kc --> pg
+    ai --> pgv & mongo
+    chat & news & notif --> mongo
+    gw --> redis
+    core & chat & news & kc --> kafka --> notif
+    s3[("AWS S3")]
+    core & chat & news --> s3
+    chain["Smart contracts<br/>Ethereum Sepolia"]
+    core -- "document proofs, ETH payment" --> chain
+    ml["Machine learning lab"] -. "price_model.pkl" .-> ai
+    classDef client fill:#dbeafe,stroke:#2563eb
+    classDef edge fill:#fef3c7,stroke:#d97706
+    class web,mobile,admin client
+    class gw,kc,eureka edge
+```
+
+### Core journey
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Tenant
+    actor L as Landlord
+    participant GW as Gateway
+    participant C as Core API
+    participant N as Notification
+    participant BC as Smart contract
+    T->>GW: Request viewing / rental
+    GW->>C: Verified identity (X-User-*)
+    C-->>N: Kafka event (outbox)
+    N-->>L: In-app, push, email
+    L->>GW: Approve, deposit
+    C->>C: Draft contract (PDF via Gotenberg)
+    T->>C: Sign (VNPT SmartCA)
+    L->>C: Sign (VNPT SmartCA)
+    C->>BC: Register SHA-256 of signed PDF
+    BC-->>C: Transaction hash
+    C-->>T: Verified, monthly billing starts
+```
+
+## Repositories
+
+| Repository | Role | Stack | Activity |
+|---|---|---|---|
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | Customer web app | Next.js 16 · React 19 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-web-app?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-web-app?style=flat-square&label=) |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | Android / iOS app | Expo 54 · React Native | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-mobile-app?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-mobile-app?style=flat-square&label=) |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | Back-office portal | React 19 · Vite 8 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-admin-portal?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-admin-portal?style=flat-square&label=) |
+| [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | API Gateway: JWT, routing, rate limit | Spring Cloud Gateway | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-gateway-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-gateway-server?style=flat-square&label=) |
+| [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Service registry | Eureka | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-discovery-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-discovery-server?style=flat-square&label=) |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Users, listings, rentals, contracts, payments | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-core-api?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-core-api?style=flat-square&label=) |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | RAG assistant, price suggestion, moderation | FastAPI · pgvector | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-ai-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-ai-service?style=flat-square&label=) |
+| [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | Real-time chat and calls | NestJS 12 · Socket.IO | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-chat-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-chat-service?style=flat-square&label=) |
+| [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | News and announcements | NestJS 12 · S3 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-news-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-news-service?style=flat-square&label=) |
+| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | In-app, push and email notifications | NestJS 12 · Kafka · FCM | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-notification-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-notification-service?style=flat-square&label=) |
+| [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | On-chain contract proofs, ETH payment | Solidity · Foundry | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-smart-contract-blockchain?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-smart-contract-blockchain?style=flat-square&label=) |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Docker Compose, Keycloak, deployment guide | Compose · Keycloak 26 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-infra?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-infra?style=flat-square&label=) |
+| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Price model lab and seed data | scikit-learn · uv | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-machine-learning?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-machine-learning?style=flat-square&label=) |
+
+## Live statistics
+
+<!--STATS:START-->
+| Repositories | Commits | Stars | Languages |
+|:-:|:-:|:-:|:-:|
+| **13** | **1,616** | **12** | **14** |
+
+| Repository | Main language | Commits | Last push |
+|---|---|--:|---|
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 445 | 2026-12-05 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 367 | 2026-12-05 |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 194 | 2026-12-06 |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 156 | 2026-12-05 |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 140 | 2026-12-04 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 94 | 2026-12-05 |
+| [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 68 | 2026-11-30 |
+| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 49 | 2026-11-30 |
+| [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 41 | 2026-11-30 |
+| [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | TypeScript | 21 | 2026-11-28 |
+| [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | Solidity | 19 | 2026-11-27 |
+| [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Dockerfile | 13 | 2026-11-24 |
+| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Jupyter Notebook | 9 | 2026-12-05 |
+
+```mermaid
+pie showData title Commits by repository
+    "hs-web-app" : 445
+    "hs-core-api" : 367
+    "hs-infra" : 194
+    "hs-mobile-app" : 156
+    "hs-admin-portal" : 140
+    "hs-ai-service" : 94
+    "hs-gateway-server" : 68
+    "hs-notification-service" : 49
+    "hs-chat-service" : 41
+    "hs-news-service" : 21
+    "hs-smart-contract-blockchain" : 19
+    "hs-discovery-server" : 13
+    "hs-machine-learning" : 9
+```
+
+```mermaid
+pie title Code by language
+    "TypeScript" : 43.0
+    "Java" : 34.9
+    "JavaScript" : 11.3
+    "Python" : 8.0
+    "Jupyter Notebook" : 2.2
+    "HTML" : 0.2
+    "Solidity" : 0.1
+    "CSS" : 0.1
+    "Other" : 0.1
+```
+
+<sub>Updated automatically · 2026-12-06 07:20 UTC</sub>
+<!--STATS:END-->
+
+## Getting started
+
+1. Start the shared infrastructure with [`hs-infra`](https://github.com/homespace-platform/hs-infra) (`docker compose up -d --wait`).
+2. Run `hs-discovery-server`, then `hs-gateway-server`, then `hs-core-api`.
+3. Run the optional services (`hs-ai-service`, chat, news, notification).
+4. Run a client: `hs-web-app`, `hs-admin-portal` or `hs-mobile-app`.
+
+Each repository README lists prerequisites, environment variables and commands. Production deployment is documented in [`hs-infra/deploy/dokploy.md`](https://github.com/homespace-platform/hs-infra/blob/master/deploy/dokploy.md).
+
+## Roles
+
+System roles (`CUSTOMER`, `ADMIN`, …) control platform capabilities. Business roles (`LANDLORD`, `TENANT`, `LESSOR`, `LESSEE`) are contextual: one account can be a landlord on one listing and a tenant on another.
+
+## Conventions
+
+- Work happens on `master`; commits follow Conventional Commits.
+- Configuration comes from environment variables; secrets are never committed.
+- Every repository ships bilingual README (English default, Vietnamese in `README.vi.md`).
 
 ---
 
-## Product Vision
+<div align="center">
 
-HomeSpace aims to provide a unified rental platform where users can:
+Released under the [MIT License](../LICENSE).
 
-- Discover and compare rental properties
-- Publish and manage property listings
-- Schedule property viewings
-- Submit and manage rental requests
-- Communicate with other transaction participants
-- Create and manage electronic rental contracts
-- Verify contract integrity through blockchain records
-- Receive AI-assisted property recommendations
-- Make rental-related payments through supported payment providers
-
-A single customer account may participate in different business contexts.
-
-For example, the same user may:
-
-- Publish a property as a landlord
-- Rent another property as a tenant
-- Act as the lessor in one contract
-- Act as the lessee in another contract
-
-`LANDLORD`, `TENANT`, `LESSOR`, and `LESSEE` are contextual business roles,
-not permanent account types.
-
----
-
-## Platform Applications
-
-| Application | Repository | Description |
-|---|---|---|
-| Customer Web | `homespace-customer-web` | Web application for tenants and property providers |
-| Mobile Application | `homespace-mobile-app` | Cross-platform mobile application |
-| Admin Portal | `homespace-admin-portal` | Internal administration and moderation portal |
-
-The Web and Mobile applications share the same business platform through
-the HomeSpace API Gateway.
-
----
-
-## Target Architecture
-
-![HomeSpace Microservices Architecture](./assets/homespace-architecture.png)
-
-HomeSpace follows a domain-oriented microservices architecture.
-
-Client applications communicate with backend services through the API
-Gateway. Services use synchronous REST APIs for request-response operations
-and asynchronous domain events for workflows that do not require an
-immediate response.
-
-### Backend services
-
-| Service | Repository | Primary responsibility |
-|---|---|---|
-| API Gateway | `homespace-api-gateway` | Routing, security enforcement, rate limiting and resilience |
-| User Service | `homespace-user-service` | User profiles, account status, authorization metadata and eKYC status |
-| Property Service | `homespace-property-service` | Property listings, categories, facilities, media references and search |
-| Booking Service | `homespace-booking-service` | Viewing schedules, rental requests and booking lifecycle |
-| Chat Service | `homespace-chat-service` | Real-time conversations, messages and WebSocket communication |
-| Contract Service | `homespace-contract-service` | Electronic contract lifecycle, signatures and contract verification |
-| Payment Service | `homespace-payment-service` | Deposits, rental payments, transactions and payment-provider integration |
-| Notification Service | `homespace-notification-service` | In-app, email and push notifications |
-| AI Service | `homespace-ai-service` | AI assistant, semantic retrieval, image analysis and price estimation |
-| Audit Service | `homespace-audit-service` | Audit trails and records of important system activities |
-
-### Platform repositories
-
-| Repository | Responsibility |
-|---|---|
-| `homespace-smart-contracts` | Solidity smart contracts, deployment scripts and contract tests |
-| `homespace-infrastructure` | Docker Compose, databases, Kafka, Redis, Keycloak and supporting services |
-| `homespace-observability` | Prometheus, Grafana, dashboards and alert configurations |
-| `homespace-engineering-docs` | Architecture, ADRs, API conventions, event definitions and runbooks |
-| `homespace-spring-boot-starter` | Shared technical configuration for Java services |
-| `.github` | Organization profile, templates and shared GitHub configuration |
-
----
-
-## Identity and Authorization Model
-
-HomeSpace separates system-level authorization from transaction-level
-business roles.
-
-### System roles
-
-Examples of system-level roles include:
-
-- `CUSTOMER`
-- `ADMIN`
-- `MODERATOR`
-- `SUPPORT`
-
-System roles control access to platform-level capabilities.
-
-### Contextual roles
-
-Business roles are inferred from the related resource:
-
-```text
-Property landlord:
-property.landlordId == currentUserId
-
-Rental request tenant:
-rentalRequest.tenantId == currentUserId
-
-Rental request landlord:
-rentalRequest.landlordId == currentUserId
-
-Contract lessor:
-contract.lessorId == currentUserId
-
-Contract lessee:
-contract.lesseeId == currentUserId
+</div>
