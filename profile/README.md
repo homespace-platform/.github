@@ -141,7 +141,7 @@ sequenceDiagram
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
 |:-:|:-:|:-:|:-:|
-| **13** | **1,630** | **12** | **14** |
+| **13** | **1,645** | **12** | **14** |
 
 | Repository | Main language | Commits | Last push |
 |---|---|--:|---|
@@ -150,7 +150,7 @@ sequenceDiagram
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 196 | 2026-12-06 |
 | [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 157 | 2026-12-06 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 141 | 2026-12-06 |
-| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 95 | 2026-12-06 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 110 | 2026-12-08 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
 | [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 50 | 2026-12-06 |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 42 | 2026-12-06 |
@@ -166,7 +166,7 @@ pie showData title Commits by repository
     "hs-infra" : 196
     "hs-mobile-app" : 157
     "hs-admin-portal" : 141
-    "hs-ai-service" : 95
+    "hs-ai-service" : 110
     "hs-gateway-server" : 69
     "hs-notification-service" : 50
     "hs-chat-service" : 42
@@ -178,10 +178,10 @@ pie showData title Commits by repository
 
 ```mermaid
 pie title Code by language
-    "TypeScript" : 43.0
-    "Java" : 34.9
-    "JavaScript" : 11.3
-    "Python" : 8.0
+    "TypeScript" : 42.8
+    "Java" : 34.7
+    "JavaScript" : 11.2
+    "Python" : 8.5
     "Jupyter Notebook" : 2.2
     "HTML" : 0.2
     "Solidity" : 0.1
@@ -189,7 +189,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-08 01:40 UTC</sub>
+<sub>Updated automatically · 2026-12-08 17:56 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started
