@@ -141,14 +141,14 @@ sequenceDiagram
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
 |:-:|:-:|:-:|:-:|
-| **13** | **1,655** | **12** | **14** |
+| **13** | **1,656** | **12** | **14** |
 
 | Repository | Main language | Commits | Last push |
 |---|---|--:|---|
 | [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 450 | 2026-12-11 |
 | [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 368 | 2026-12-06 |
-| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 196 | 2026-12-06 |
-| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 157 | 2026-12-06 |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 197 | 2026-12-12 |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 157 | 2026-12-12 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 141 | 2026-12-06 |
 | [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 114 | 2026-12-11 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
@@ -163,7 +163,7 @@ sequenceDiagram
 pie showData title Commits by repository
     "hs-web-app" : 450
     "hs-core-api" : 368
-    "hs-infra" : 196
+    "hs-infra" : 197
     "hs-mobile-app" : 157
     "hs-admin-portal" : 141
     "hs-ai-service" : 114
@@ -189,7 +189,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-12 05:35 UTC</sub>
+<sub>Updated automatically · 2026-12-12 21:52 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started
