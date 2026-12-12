@@ -141,45 +141,45 @@ sequenceDiagram
 <!--STATS:START-->
 | Repo | Commit | Sao | Ngôn ngữ |
 |:-:|:-:|:-:|:-:|
-| **13** | **1,651** | **12** | **14** |
+| **13** | **1,655** | **12** | **14** |
 
 | Repo | Ngôn ngữ chính | Commit | Push gần nhất |
 |---|---|--:|---|
-| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 449 | 2026-12-09 |
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 450 | 2026-12-11 |
 | [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 368 | 2026-12-06 |
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 196 | 2026-12-06 |
 | [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 157 | 2026-12-06 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 141 | 2026-12-06 |
-| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 113 | 2026-12-09 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 114 | 2026-12-11 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
 | [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 50 | 2026-12-06 |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 42 | 2026-12-06 |
 | [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | TypeScript | 22 | 2026-12-06 |
 | [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | Solidity | 20 | 2026-12-06 |
 | [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Dockerfile | 14 | 2026-12-06 |
-| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Jupyter Notebook | 10 | 2026-12-06 |
+| [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Jupyter Notebook | 12 | 2026-12-11 |
 
 ```mermaid
 pie showData title Commit theo repo
-    "hs-web-app" : 449
+    "hs-web-app" : 450
     "hs-core-api" : 368
     "hs-infra" : 196
     "hs-mobile-app" : 157
     "hs-admin-portal" : 141
-    "hs-ai-service" : 113
+    "hs-ai-service" : 114
     "hs-gateway-server" : 69
     "hs-notification-service" : 50
     "hs-chat-service" : 42
     "hs-news-service" : 22
     "hs-smart-contract-blockchain" : 20
     "hs-discovery-server" : 14
-    "hs-machine-learning" : 10
+    "hs-machine-learning" : 12
 ```
 
 ```mermaid
 pie title Mã nguồn theo ngôn ngữ
-    "TypeScript" : 42.8
-    "Java" : 34.7
+    "TypeScript" : 42.9
+    "Java" : 34.6
     "JavaScript" : 11.2
     "Python" : 8.5
     "Jupyter Notebook" : 2.2
@@ -189,7 +189,7 @@ pie title Mã nguồn theo ngôn ngữ
     "Other" : 0.1
 ```
 
-<sub>Cập nhật tự động · 2026-12-11 09:02 UTC</sub>
+<sub>Cập nhật tự động · 2026-12-12 05:35 UTC</sub>
 <!--STATS:END-->
 
 ## Bắt đầu
