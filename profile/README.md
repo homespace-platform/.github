@@ -8,7 +8,7 @@
 
 ![Status](https://img.shields.io/badge/status-staging-f59e0b?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/architecture-microservices-2563eb?style=for-the-badge)
-![Repos](https://img.shields.io/badge/repositories-13-16a34a?style=for-the-badge)
+![Repos](https://img.shields.io/badge/repositories-14-16a34a?style=for-the-badge)
 
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white&style=flat-square)
 ![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white&style=flat-square)
@@ -39,7 +39,7 @@ The platform is **running on staging** and is being stabilised before the produc
 
 ## Highlights
 
-- **13 repositories**, one polyglot microservice platform (Java, TypeScript, Python, Solidity).
+- **Microservices** built with Java, TypeScript, Python and Solidity.
 - **Search and discover** with Vietnamese province/ward filters, map and nearby places.
 - **End-to-end rental flow** from viewing to deposit, lease, amendments and monthly billing.
 - **E-contracts** with VNPT SmartCA digital signatures and on-chain SHA-256 proofs.
@@ -49,7 +49,7 @@ The platform is **running on staging** and is being stabilised before the produc
 
 ## Architecture
 
-Clients talk only to the API Gateway. The gateway verifies Keycloak JWTs and forwards a trusted identity to services discovered through Eureka. Services own their data; cross-service communication uses REST through the gateway and Kafka events.
+Clients talk only to the API Gateway. The gateway verifies Keycloak JWTs and forwards a trusted identity to services discovered through Eureka. Core calls Payment over internal HTTP for membership payments and publishes notification events through Kafka.
 
 ```mermaid
 flowchart TB
@@ -62,7 +62,8 @@ flowchart TB
     web & mobile & admin -- "OIDC login" --> kc
     web & mobile & admin -- "HTTPS + JWT" --> gw["API Gateway :8080<br/>JWT - routing - rate limit - circuit breaker"]
     kc -. "JWKS" .-> gw
-    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - payments"]
+    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - billing"]
+    core -- "internal HTTP" --> payment["Payment :8086<br/>Membership payments via SePay and ETH"]
     gw -- "lb://" --> ai["AI Service :8084<br/>RAG - tools - price - moderation"]
     gw -- "lb://" --> chat["Chat :8082"]
     gw -- "lb://" --> news["News :8083"]
@@ -71,14 +72,14 @@ flowchart TB
     gw & core & ai & chat & news & notif -. "register" .-> eureka
     ai -- "tools via gateway" --> gw
     subgraph Data
-        pg[("PostgreSQL<br/>keycloak + core")]
+        pg[("PostgreSQL<br/>keycloak<br/>homespace_core<br/>homespace_payment")]
         pgv[("PostgreSQL + pgvector<br/>AI")]
         mongo[("MongoDB<br/>chat - news - notification - AI chat")]
         redis[("Redis")]
         kafka{{"Kafka"}}
     end
     core --> pg & redis
-    kc --> pg
+    kc & payment --> pg
     ai --> pgv & mongo
     chat & news & notif --> mongo
     gw --> redis
@@ -86,7 +87,8 @@ flowchart TB
     s3[("AWS S3")]
     core & chat & news --> s3
     chain["Smart contracts<br/>Ethereum Sepolia"]
-    core -- "document proofs, ETH payment" --> chain
+    core -- "document proofs" --> chain
+    payment -- "ETH verification" --> chain
     ml["Machine learning lab"] -. "price_model.pkl" .-> ai
     classDef client fill:#dbeafe,stroke:#2563eb
     classDef edge fill:#fef3c7,stroke:#d97706
@@ -128,6 +130,7 @@ sequenceDiagram
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | API Gateway: JWT, routing, rate limit | Spring Cloud Gateway | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-gateway-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-gateway-server?style=flat-square&label=) |
 | [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Service registry | Eureka | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-discovery-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-discovery-server?style=flat-square&label=) |
 | [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Users, listings, rentals, contracts, payments | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-core-api?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-core-api?style=flat-square&label=) |
+| [`hs-payment-service`](https://github.com/homespace-platform/hs-payment-service) | Membership payments via SePay and ETH (Sepolia) | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-payment-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-payment-service?style=flat-square&label=) |
 | [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | RAG assistant, price suggestion, moderation | FastAPI · pgvector | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-ai-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-ai-service?style=flat-square&label=) |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | Real-time chat and calls | NestJS 12 · Socket.IO | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-chat-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-chat-service?style=flat-square&label=) |
 | [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | News and announcements | NestJS 12 · S3 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-news-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-news-service?style=flat-square&label=) |
@@ -197,7 +200,7 @@ pie title Code by language
 ## Getting started
 
 1. Start the shared infrastructure with [`hs-infra`](https://github.com/homespace-platform/hs-infra) (`docker compose up -d --wait`).
-2. Run `hs-discovery-server`, then `hs-gateway-server`, then `hs-core-api`.
+2. Run `hs-discovery-server`, then `hs-gateway-server`, then `hs-payment-service` and `hs-core-api`.
 3. Run the optional services (`hs-ai-service`, chat, news, notification).
 4. Run a client: `hs-web-app`, `hs-admin-portal` or `hs-mobile-app`.
 

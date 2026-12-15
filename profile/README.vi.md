@@ -8,7 +8,7 @@
 
 ![Status](https://img.shields.io/badge/status-staging-f59e0b?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/architecture-microservices-2563eb?style=for-the-badge)
-![Repos](https://img.shields.io/badge/repositories-13-16a34a?style=for-the-badge)
+![Repos](https://img.shields.io/badge/repositories-14-16a34a?style=for-the-badge)
 
 ![Java](https://img.shields.io/badge/Java_21-ED8B00?logo=openjdk&logoColor=white&style=flat-square)
 ![Spring](https://img.shields.io/badge/Spring_Boot-6DB33F?logo=springboot&logoColor=white&style=flat-square)
@@ -39,7 +39,7 @@ Hệ thống đang **chạy trên staging** và được ổn định hóa trư�
 
 ## Điểm nổi bật
 
-- **13 repository**, một nền tảng microservice đa ngôn ngữ (Java, TypeScript, Python, Solidity).
+- **Kiến trúc microservice** sử dụng Java, TypeScript, Python và Solidity.
 - **Tìm kiếm** theo tỉnh/phường Việt Nam, bản đồ và tiện ích xung quanh.
 - **Quy trình thuê trọn vẹn** từ xem nhà, đặt cọc, hợp đồng thuê, phụ lục đến hóa đơn hằng tháng.
 - **Hợp đồng điện tử** ký số VNPT SmartCA và proof SHA-256 trên blockchain.
@@ -49,7 +49,7 @@ Hệ thống đang **chạy trên staging** và được ổn định hóa trư�
 
 ## Kiến trúc
 
-Client chỉ gọi API Gateway. Gateway xác thực JWT Keycloak và chuyển danh tính tin cậy cho các service được tìm qua Eureka. Mỗi service sở hữu dữ liệu riêng; giao tiếp giữa service qua REST (đi qua gateway) và sự kiện Kafka.
+Client chỉ gọi API Gateway. Gateway xác thực JWT Keycloak và chuyển danh tính tin cậy cho các service được tìm qua Eureka. Core gọi trực tiếp Payment qua HTTP nội bộ để xử lý thanh toán hội viên. Core gửi sự kiện thông báo qua Kafka.
 
 ```mermaid
 flowchart TB
@@ -62,7 +62,8 @@ flowchart TB
     web & mobile & admin -- "OIDC login" --> kc
     web & mobile & admin -- "HTTPS + JWT" --> gw["API Gateway :8080<br/>JWT - routing - rate limit - circuit breaker"]
     kc -. "JWKS" .-> gw
-    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - payments"]
+    gw -- "lb://" --> core["Core API :8081<br/>users - listings - rentals - contracts - billing"]
+    core -- "internal HTTP" --> payment["Payment :8086<br/>Membership payments via SePay and ETH"]
     gw -- "lb://" --> ai["AI Service :8084<br/>RAG - tools - price - moderation"]
     gw -- "lb://" --> chat["Chat :8082"]
     gw -- "lb://" --> news["News :8083"]
@@ -71,14 +72,14 @@ flowchart TB
     gw & core & ai & chat & news & notif -. "register" .-> eureka
     ai -- "tools via gateway" --> gw
     subgraph Data
-        pg[("PostgreSQL<br/>keycloak + core")]
+        pg[("PostgreSQL<br/>keycloak<br/>homespace_core<br/>homespace_payment")]
         pgv[("PostgreSQL + pgvector<br/>AI")]
         mongo[("MongoDB<br/>chat - news - notification - AI chat")]
         redis[("Redis")]
         kafka{{"Kafka"}}
     end
     core --> pg & redis
-    kc --> pg
+    kc & payment --> pg
     ai --> pgv & mongo
     chat & news & notif --> mongo
     gw --> redis
@@ -86,7 +87,8 @@ flowchart TB
     s3[("AWS S3")]
     core & chat & news --> s3
     chain["Smart contracts<br/>Ethereum Sepolia"]
-    core -- "document proofs, ETH payment" --> chain
+    core -- "document proofs" --> chain
+    payment -- "ETH verification" --> chain
     ml["Machine learning lab"] -. "price_model.pkl" .-> ai
     classDef client fill:#dbeafe,stroke:#2563eb
     classDef edge fill:#fef3c7,stroke:#d97706
@@ -128,6 +130,7 @@ sequenceDiagram
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | API Gateway: JWT, định tuyến, giới hạn tốc độ | Spring Cloud Gateway | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-gateway-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-gateway-server?style=flat-square&label=) |
 | [`hs-discovery-server`](https://github.com/homespace-platform/hs-discovery-server) | Service registry | Eureka | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-discovery-server?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-discovery-server?style=flat-square&label=) |
 | [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Người dùng, tin đăng, thuê, hợp đồng, thanh toán | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-core-api?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-core-api?style=flat-square&label=) |
+| [`hs-payment-service`](https://github.com/homespace-platform/hs-payment-service) | Thanh toán hội viên qua SePay và ETH (Sepolia) | Spring Boot 4.1 · Java 21 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-payment-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-payment-service?style=flat-square&label=) |
 | [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Trợ lý RAG, gợi ý giá, kiểm duyệt | FastAPI · pgvector | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-ai-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-ai-service?style=flat-square&label=) |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | Chat realtime và gọi | NestJS 12 · Socket.IO | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-chat-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-chat-service?style=flat-square&label=) |
 | [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | Tin tức và thông báo chung | NestJS 12 · S3 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-news-service?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-news-service?style=flat-square&label=) |
@@ -197,7 +200,7 @@ pie title Mã nguồn theo ngôn ngữ
 ## Bắt đầu
 
 1. Chạy hạ tầng dùng chung bằng [`hs-infra`](https://github.com/homespace-platform/hs-infra) (`docker compose up -d --wait`).
-2. Chạy `hs-discovery-server`, sau đó `hs-gateway-server`, rồi `hs-core-api`.
+2. Chạy `hs-discovery-server`, sau đó `hs-gateway-server`, rồi `hs-payment-service` và `hs-core-api`.
 3. Chạy các service tùy chọn (`hs-ai-service`, chat, news, notification).
 4. Chạy một client: `hs-web-app`, `hs-admin-portal` hoặc `hs-mobile-app`.
 

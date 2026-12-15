@@ -80,6 +80,7 @@ def main():
         txt = open(path, encoding="utf-8").read()
         if START not in txt or END not in txt:
             sys.exit(f"markers missing in {path}")
+        txt = re.sub(r"(?<=/badge/repositories-)\d+", str(len(rows)), txt)
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: f"{START}\n{render(rows, langs, lang)}\n{END}", txt, flags=re.S)
         if dry:
             print(render(rows, langs, lang))
