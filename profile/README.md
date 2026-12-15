@@ -120,6 +120,12 @@ sequenceDiagram
     C-->>T: Verified, monthly billing starts
 ```
 
+### Architecture guides
+
+Rent and deposits move directly between tenants and landlords. When a landlord buys listing credits, Core coordinates the purchase, Payment verifies the SePay or ETH transaction, and Notification delivers the receipt.
+
+[Explore the service map, payment Saga, Kafka and AI diagrams](https://github.com/homespace-platform/.github/blob/master/profile/ARCHITECTURE.md) · [Browse the technology inventory](https://github.com/homespace-platform/.github/blob/master/profile/TECHNOLOGIES.md)
+
 ## Repositories
 
 | Repository | Role | Stack | Activity |

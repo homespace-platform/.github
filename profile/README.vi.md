@@ -120,6 +120,12 @@ sequenceDiagram
     C-->>T: Verified, monthly billing starts
 ```
 
+### Tìm hiểu kiến trúc
+
+Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực tiếp với nhau. Khi chủ nhà mua lượt đăng tin, Core điều phối đơn hàng, Payment xác minh giao dịch SePay hoặc ETH và Notification gửi phiếu thu.
+
+[Xem sơ đồ dịch vụ, Saga hội viên, Kafka và AI](https://github.com/homespace-platform/.github/blob/master/profile/ARCHITECTURE.vi.md) · [Tra cứu công nghệ và mã nguồn](https://github.com/homespace-platform/.github/blob/master/profile/TECHNOLOGIES.md)
+
 ## Danh sách repository
 
 | Repo | Vai trò | Công nghệ | Hoạt động |
