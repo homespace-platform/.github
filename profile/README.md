@@ -150,16 +150,16 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
 |:-:|:-:|:-:|:-:|
-| **14** | **1,746** | **13** | **14** |
+| **14** | **1,761** | **13** | **14** |
 
 | Repository | Main language | Commits | Last push |
 |---|---|--:|---|
-| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 473 | 2026-12-17 |
-| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 383 | 2026-12-17 |
-| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 204 | 2026-12-15 |
-| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 171 | 2026-12-17 |
-| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 155 | 2026-12-17 |
-| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 120 | 2026-12-16 |
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 475 | 2026-12-17 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 387 | 2026-12-17 |
+| [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 205 | 2026-12-17 |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 173 | 2026-12-17 |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 157 | 2026-12-17 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 124 | 2026-12-17 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
 | [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 56 | 2026-12-17 |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 42 | 2026-12-06 |
@@ -171,12 +171,12 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 
 ```mermaid
 pie showData title Commits by repository
-    "hs-web-app" : 473
-    "hs-core-api" : 383
-    "hs-infra" : 204
-    "hs-mobile-app" : 171
-    "hs-admin-portal" : 155
-    "hs-ai-service" : 120
+    "hs-web-app" : 475
+    "hs-core-api" : 387
+    "hs-infra" : 205
+    "hs-mobile-app" : 173
+    "hs-admin-portal" : 157
+    "hs-ai-service" : 124
     "hs-gateway-server" : 69
     "hs-notification-service" : 56
     "hs-chat-service" : 42
@@ -189,10 +189,10 @@ pie showData title Commits by repository
 
 ```mermaid
 pie title Code by language
-    "TypeScript" : 42.1
+    "TypeScript" : 42.0
     "Java" : 34.2
     "JavaScript" : 10.9
-    "Python" : 8.2
+    "Python" : 8.3
     "Jupyter Notebook" : 4.1
     "HTML" : 0.2
     "Solidity" : 0.1
@@ -200,7 +200,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-17 12:42 UTC</sub>
+<sub>Updated automatically · 2026-12-17 21:55 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started
