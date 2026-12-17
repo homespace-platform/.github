@@ -150,18 +150,18 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
 |:-:|:-:|:-:|:-:|
-| **14** | **1,734** | **13** | **14** |
+| **14** | **1,746** | **13** | **14** |
 
 | Repository | Main language | Commits | Last push |
 |---|---|--:|---|
-| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 470 | 2026-12-16 |
-| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 380 | 2026-12-16 |
+| [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 473 | 2026-12-17 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 383 | 2026-12-17 |
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 204 | 2026-12-15 |
-| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 168 | 2026-12-16 |
-| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 154 | 2026-12-16 |
+| [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 171 | 2026-12-17 |
+| [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 155 | 2026-12-17 |
 | [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 120 | 2026-12-16 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
-| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 54 | 2026-12-16 |
+| [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 56 | 2026-12-17 |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 42 | 2026-12-06 |
 | [`hs-news-service`](https://github.com/homespace-platform/hs-news-service) | TypeScript | 22 | 2026-12-06 |
 | [`hs-smart-contract-blockchain`](https://github.com/homespace-platform/hs-smart-contract-blockchain) | Solidity | 20 | 2026-12-06 |
@@ -171,14 +171,14 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 
 ```mermaid
 pie showData title Commits by repository
-    "hs-web-app" : 470
-    "hs-core-api" : 380
+    "hs-web-app" : 473
+    "hs-core-api" : 383
     "hs-infra" : 204
-    "hs-mobile-app" : 168
-    "hs-admin-portal" : 154
+    "hs-mobile-app" : 171
+    "hs-admin-portal" : 155
     "hs-ai-service" : 120
     "hs-gateway-server" : 69
-    "hs-notification-service" : 54
+    "hs-notification-service" : 56
     "hs-chat-service" : 42
     "hs-news-service" : 22
     "hs-smart-contract-blockchain" : 20
@@ -189,10 +189,10 @@ pie showData title Commits by repository
 
 ```mermaid
 pie title Code by language
-    "TypeScript" : 42.0
+    "TypeScript" : 42.1
     "Java" : 34.2
     "JavaScript" : 10.9
-    "Python" : 8.3
+    "Python" : 8.2
     "Jupyter Notebook" : 4.1
     "HTML" : 0.2
     "Solidity" : 0.1
@@ -200,7 +200,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-17 05:20 UTC</sub>
+<sub>Updated automatically · 2026-12-17 12:42 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started
