@@ -150,12 +150,12 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
 |:-:|:-:|:-:|:-:|
-| **14** | **1,761** | **13** | **14** |
+| **14** | **1,762** | **13** | **14** |
 
 | Repository | Main language | Commits | Last push |
 |---|---|--:|---|
 | [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 475 | 2026-12-17 |
-| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 387 | 2026-12-17 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 388 | 2026-12-17 |
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 205 | 2026-12-17 |
 | [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 173 | 2026-12-17 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 157 | 2026-12-17 |
@@ -172,7 +172,7 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 ```mermaid
 pie showData title Commits by repository
     "hs-web-app" : 475
-    "hs-core-api" : 387
+    "hs-core-api" : 388
     "hs-infra" : 205
     "hs-mobile-app" : 173
     "hs-admin-portal" : 157
@@ -200,7 +200,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-17 21:55 UTC</sub>
+<sub>Updated automatically · 2026-12-18 04:46 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started

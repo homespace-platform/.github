@@ -150,12 +150,12 @@ Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực ti�
 <!--STATS:START-->
 | Repo | Commit | Sao | Ngôn ngữ |
 |:-:|:-:|:-:|:-:|
-| **14** | **1,761** | **13** | **14** |
+| **14** | **1,762** | **13** | **14** |
 
 | Repo | Ngôn ngữ chính | Commit | Push gần nhất |
 |---|---|--:|---|
 | [`hs-web-app`](https://github.com/homespace-platform/hs-web-app) | TypeScript | 475 | 2026-12-17 |
-| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 387 | 2026-12-17 |
+| [`hs-core-api`](https://github.com/homespace-platform/hs-core-api) | Java | 388 | 2026-12-17 |
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 205 | 2026-12-17 |
 | [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 173 | 2026-12-17 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 157 | 2026-12-17 |
@@ -172,7 +172,7 @@ Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực ti�
 ```mermaid
 pie showData title Commit theo repo
     "hs-web-app" : 475
-    "hs-core-api" : 387
+    "hs-core-api" : 388
     "hs-infra" : 205
     "hs-mobile-app" : 173
     "hs-admin-portal" : 157
@@ -200,7 +200,7 @@ pie title Mã nguồn theo ngôn ngữ
     "Other" : 0.1
 ```
 
-<sub>Cập nhật tự động · 2026-12-17 21:55 UTC</sub>
+<sub>Cập nhật tự động · 2026-12-18 04:46 UTC</sub>
 <!--STATS:END-->
 
 ## Bắt đầu
