@@ -150,7 +150,7 @@ Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực ti�
 <!--STATS:START-->
 | Repo | Commit | Sao | Ngôn ngữ |
 |:-:|:-:|:-:|:-:|
-| **14** | **1,762** | **13** | **14** |
+| **14** | **1,767** | **13** | **14** |
 
 | Repo | Ngôn ngữ chính | Commit | Push gần nhất |
 |---|---|--:|---|
@@ -159,7 +159,7 @@ Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực ti�
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Java | 205 | 2026-12-17 |
 | [`hs-mobile-app`](https://github.com/homespace-platform/hs-mobile-app) | TypeScript | 173 | 2026-12-17 |
 | [`hs-admin-portal`](https://github.com/homespace-platform/hs-admin-portal) | TypeScript | 157 | 2026-12-17 |
-| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 124 | 2026-12-17 |
+| [`hs-ai-service`](https://github.com/homespace-platform/hs-ai-service) | Python | 129 | 2026-12-18 |
 | [`hs-gateway-server`](https://github.com/homespace-platform/hs-gateway-server) | Java | 69 | 2026-12-06 |
 | [`hs-notification-service`](https://github.com/homespace-platform/hs-notification-service) | TypeScript | 56 | 2026-12-17 |
 | [`hs-chat-service`](https://github.com/homespace-platform/hs-chat-service) | TypeScript | 42 | 2026-12-06 |
@@ -176,7 +176,7 @@ pie showData title Commit theo repo
     "hs-infra" : 205
     "hs-mobile-app" : 173
     "hs-admin-portal" : 157
-    "hs-ai-service" : 124
+    "hs-ai-service" : 129
     "hs-gateway-server" : 69
     "hs-notification-service" : 56
     "hs-chat-service" : 42
@@ -192,7 +192,7 @@ pie title Mã nguồn theo ngôn ngữ
     "TypeScript" : 42.0
     "Java" : 34.2
     "JavaScript" : 10.9
-    "Python" : 8.3
+    "Python" : 8.4
     "Jupyter Notebook" : 4.1
     "HTML" : 0.2
     "Solidity" : 0.1
@@ -200,7 +200,7 @@ pie title Mã nguồn theo ngôn ngữ
     "Other" : 0.1
 ```
 
-<sub>Cập nhật tự động · 2026-12-18 04:46 UTC</sub>
+<sub>Cập nhật tự động · 2026-12-18 12:19 UTC</sub>
 <!--STATS:END-->
 
 ## Bắt đầu
