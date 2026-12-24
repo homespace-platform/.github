@@ -173,7 +173,7 @@ Người thuê và chủ nhà thanh toán tiền thuê, tiền cọc trực ti�
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Docker Compose, Keycloak, hướng dẫn triển khai | Compose · Keycloak 26 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-infra?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-infra?style=flat-square&label=) |
 | [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Lab mô hình giá và dữ liệu seed | scikit-learn · uv | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-machine-learning?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-machine-learning?style=flat-square&label=) |
 
-## Thống kê trực tiếp
+## Thống kê tổ chức
 
 <!--STATS:START-->
 | Repo | Commit | Sao | Ngôn ngữ |
@@ -228,7 +228,7 @@ pie title Mã nguồn theo ngôn ngữ
     "Other" : 0.1
 ```
 
-<sub>Cập nhật tự động · 2026-12-24 13:34 UTC</sub>
+<sub>Cập nhật lần cuối · 2026-12-24 13:34 UTC</sub>
 <!--STATS:END-->
 
 ## Bắt đầu

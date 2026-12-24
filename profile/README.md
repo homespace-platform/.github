@@ -173,7 +173,7 @@ Rent and deposits move directly between tenants and landlords. When a landlord b
 | [`hs-infra`](https://github.com/homespace-platform/hs-infra) | Docker Compose, Keycloak, deployment guide | Compose · Keycloak 26 | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-infra?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-infra?style=flat-square&label=) |
 | [`hs-machine-learning`](https://github.com/homespace-platform/hs-machine-learning) | Price model lab and seed data | scikit-learn · uv | ![commits](https://img.shields.io/github/commit-activity/t/homespace-platform/hs-machine-learning?style=flat-square&label=commits) ![last](https://img.shields.io/github/last-commit/homespace-platform/hs-machine-learning?style=flat-square&label=) |
 
-## Live statistics
+## Organization statistics
 
 <!--STATS:START-->
 | Repositories | Commits | Stars | Languages |
@@ -228,7 +228,7 @@ pie title Code by language
     "Other" : 0.1
 ```
 
-<sub>Updated automatically · 2026-12-24 13:34 UTC</sub>
+<sub>Last updated · 2026-12-24 13:34 UTC</sub>
 <!--STATS:END-->
 
 ## Getting started

@@ -1,4 +1,4 @@
-"""Refresh the live statistics block in the organization profile READMEs.
+"""Refresh the statistics block in the organization profile READMEs on demand.
 
 Uses only the Python standard library and the public GitHub REST API.
 Set GITHUB_TOKEN to raise the rate limit (the workflow does this).
@@ -18,9 +18,9 @@ API = "https://api.github.com"
 
 T = {
     "en": dict(repos="Repositories", commits="Commits", stars="Stars", langs="Languages", repo="Repository", lang="Main language",
-               push="Last push", pie_c="Commits by repository", pie_l="Code by language", upd="Updated automatically"),
+               push="Last push", pie_c="Commits by repository", pie_l="Code by language", upd="Last updated"),
     "vi": dict(repos="Repo", commits="Commit", stars="Sao", langs="Ngôn ngữ", repo="Repo", lang="Ngôn ngữ chính",
-               push="Push gần nhất", pie_c="Commit theo repo", pie_l="Mã nguồn theo ngôn ngữ", upd="Cập nhật tự động"),
+               push="Push gần nhất", pie_c="Commit theo repo", pie_l="Mã nguồn theo ngôn ngữ", upd="Cập nhật lần cuối"),
 }
 
 
