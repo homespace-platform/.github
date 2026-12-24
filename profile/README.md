@@ -2,6 +2,8 @@
 
 # HomeSpace Platform
 
+<img src="https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/brand/logo-vertical.jpg" width="160" alt="HomeSpace">
+
 **An intelligent rental platform: search, rent, sign and pay online, with AI assistance and blockchain-verified contracts.**
 
 [Tiếng Việt](README.vi.md) · **English**
@@ -32,6 +34,32 @@
 ## About
 
 HomeSpace connects tenants and landlords across Web and Mobile. It covers the whole rental journey: discovering listings on a map, booking viewings, requesting and depositing, drafting and digitally signing contracts, monthly billing and payments, real-time chat and notifications. An AI assistant answers questions and recommends rooms, and every signed contract has a tamper-evident proof on the blockchain.
+
+### Research paper
+
+<p align="center">
+  <a href="https://github.com/homespace-platform/.github/blob/master/profile/assets/research/ssrc-2026.pdf">
+    <img src="https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/research/ssrc-2026-preview.png" width="360" alt="First page of the HomeSpace paper. Open the full PDF.">
+  </a>
+</p>
+
+<p align="center">
+  <strong>HomeSpace: A Rental Platform with an AI Assistant and Electronic Contract Signing</strong><br>
+  <em>Student Scientific Research Communication</em>, Volume II, 2026<br>
+  <a href="https://github.com/homespace-platform/.github/blob/master/profile/assets/research/ssrc-2026.pdf">Read PDF</a> · <a href="https://ssrc.fit.iuh.edu.vn/conf/article/view/556">View on SSRC</a>
+</p>
+
+### System architecture
+
+The diagram shows how the web client, mobile app and admin portal connect to backend services, databases and external integrations.
+
+[![HomeSpace system architecture. Open the full-size diagram.](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/architecture.png)](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/architecture.png)
+
+### Deployment and CI/CD
+
+GitHub Actions tests and packages backend services for deployment to AWS EC2 through Dokploy. Vercel deploys the web client and admin portal. The team builds and signs the Android APK locally and publishes it through GitHub Releases.
+
+[![HomeSpace deployment pipeline. Open the full-size diagram.](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/deployment.png)](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/deployment.png)
 
 ## Status
 

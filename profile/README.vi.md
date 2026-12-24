@@ -2,6 +2,8 @@
 
 # HomeSpace Platform
 
+<img src="https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/brand/logo-vertical.jpg" width="160" alt="HomeSpace">
+
 **Nền tảng thuê nhà thông minh: tìm, thuê, ký và thanh toán trực tuyến, có trợ lý AI và hợp đồng xác thực bằng blockchain.**
 
 [English](README.md) · **Tiếng Việt**
@@ -32,6 +34,32 @@
 ## Giới thiệu
 
 HomeSpace kết nối người thuê và chủ nhà trên Web và Mobile, bao phủ toàn bộ hành trình thuê: tìm tin trên bản đồ, đặt lịch xem, yêu cầu thuê và đặt cọc, soạn và ký số hợp đồng, hóa đơn và thanh toán hằng tháng, chat và thông báo thời gian thực. Trợ lý AI giải đáp và gợi ý phòng, mỗi hợp đồng đã ký đều có bằng chứng chống sửa đổi trên blockchain.
+
+### Nghiên cứu khoa học
+
+<p align="center">
+  <a href="https://github.com/homespace-platform/.github/blob/master/profile/assets/research/ssrc-2026.pdf">
+    <img src="https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/research/ssrc-2026-preview.png" width="360" alt="Trang đầu bài báo HomeSpace. Nhấn để đọc toàn văn PDF.">
+  </a>
+</p>
+
+<p align="center">
+  <strong>HomeSpace: Nền tảng thuê nhà tích hợp trợ lý AI và ký hợp đồng điện tử</strong><br>
+  <em>Student Scientific Research Communication</em>, Tập II, 2026<br>
+  <a href="https://github.com/homespace-platform/.github/blob/master/profile/assets/research/ssrc-2026.pdf">Đọc PDF</a> · <a href="https://ssrc.fit.iuh.edu.vn/conf/article/view/556">Xem trên SSRC</a>
+</p>
+
+### Kiến trúc hệ thống
+
+Sơ đồ mô tả cách web, ứng dụng di động và trang quản trị kết nối với các dịch vụ, cơ sở dữ liệu và hệ thống bên ngoài.
+
+[![Kiến trúc HomeSpace. Nhấn để xem ảnh gốc.](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/architecture.png)](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/architecture.png)
+
+### Triển khai và CI/CD
+
+GitHub Actions kiểm thử và đóng gói các dịch vụ backend. Dokploy triển khai chúng trên AWS EC2. Vercel triển khai web và trang quản trị. Nhóm phát triển build và ký APK Android trên máy cục bộ rồi phát hành qua GitHub Releases.
+
+[![Quy trình triển khai HomeSpace. Nhấn để xem ảnh gốc.](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/deployment.png)](https://raw.githubusercontent.com/homespace-platform/.github/master/profile/assets/diagrams/deployment.png)
 
 ## Trạng thái
 
